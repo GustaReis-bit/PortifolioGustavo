@@ -6,7 +6,7 @@ Um portfólio responsivo e moderno desenvolvido com **React**, **TypeScript**, *
 
 Este portfólio é uma aplicação web interativa que exibe:
 - ✨ Perfil profissional com foto e título
-- 🛠️ Habilidades técnicas organizadas por nível de proficiência
+- 🛠️ Tecnologias organizadas por categoria
 - 📂 Portfólio de projetos com descrições e tecnologias utilizadas
 - 📱 Informações de contato e links para redes sociais
 - 📧 Seção de contato
@@ -26,25 +26,29 @@ Este portfólio é uma aplicação web interativa que exibe:
 ```
 cv-gustavo/
 ├── src/
-│   ├── components/          # Componentes React reutilizáveis
-│   │   ├── About.tsx        # Seção "Sobre mim"
-│   │   ├── Button.tsx       # Componente de botão
-│   │   ├── Card.tsx         # Componente de card
-│   │   ├── Contact.tsx      # Seção de contato
-│   │   ├── Footer.tsx       # Rodapé
-│   │   ├── Header.tsx       # Cabeçalho
-│   │   ├── Projects.tsx     # Seção de projetos
-│   │   ├── Skills.tsx       # Seção de habilidades
+│   ├── components/          # Seções e peças visuais
+│   │   ├── Hero.tsx         # Abertura com texto digitado
+│   │   ├── RequestDiagram.tsx # Diagrama animado da requisição
+│   │   ├── Nav.tsx          # Navegação fixa com a rota ativa
+│   │   ├── Section.tsx      # Cabeçalho de seção no formato de rota
+│   │   ├── About.tsx        # Sobre mim e explorador de API
+│   │   ├── Projects.tsx     # Projetos
+│   │   ├── Experience.tsx   # Linha do tempo de experiências
+│   │   ├── Skills.tsx       # Tecnologias por categoria
+│   │   ├── Education.tsx    # Formação
+│   │   ├── Languages.tsx    # Idiomas
+│   │   ├── Activity.tsx     # Atividade no GitHub
+│   │   ├── Contact.tsx      # Contato
+│   │   └── Footer.tsx       # Rodapé
 │   ├── data/
-│   │   └── portfolioData.ts # Dados centralizados (perfil, skills, projetos, contato)
+│   │   └── portfolioData.ts # Todo o conteúdo do site
 │   ├── types/
-│   │   └── index.ts         # Definições de tipos TypeScript
+│   │   └── index.ts         # Tipos TypeScript
 │   ├── App.tsx              # Componente principal
-│   ├── App.css              # Estilos globais
+│   ├── App.css              # Tema e animações
 │   └── main.tsx             # Entry point
-├── public/
-│   └── avatar.jpeg          # Foto de perfil
-├── index.html               # HTML principal
+├── public/                  # Foto, mascote, ícones, currículo e imagem de compartilhamento
+├── index.html               # HTML principal e metadados
 ├── package.json             # Dependências e scripts
 ├── vite.config.ts           # Configuração do Vite
 ├── tsconfig.json            # Configuração do TypeScript
@@ -102,35 +106,16 @@ npm run lint
 
 Todos os dados do portfólio estão centralizados em [src/data/portfolioData.ts](src/data/portfolioData.ts). Para personalizar:
 
-1. **Perfil**: Atualize `profile` com seu nome, título, descrição e links sociais
-2. **Habilidades**: Modifique o array `skills` com suas tecnologias
-3. **Projetos**: Adicione seus projetos no array `projects`
-4. **Contato**: Configure suas informações em `contact`
-5. **Avatar**: Substitua a imagem em `public/avatar.jpeg`
-
-### Exemplo de Estrutura de Dados
-
-```typescript
-export const profile: Profile = {
-  name: 'Seu Nome',
-  title: 'Sua Profissão',
-  description: 'Breve descrição sobre você',
-  area: 'Suas áreas de especialidade',
-  avatar: ProfileImg,
-  social: [
-    { label: 'GitHub', url: '...', icon: 'github' },
-    { label: 'LinkedIn', url: '...', icon: 'linkedin' },
-  ],
-};
-```
+1. **Perfil**: `profile` tem nome, título, descrição, frases digitadas e links
+2. **Tecnologias**: `skillGroups` organiza tudo por categoria
+3. **Projetos**: o primeiro item de `projects` aparece em destaque
+4. **Experiência e formação**: `experiences`, `education` e `languages`
+5. **Contato**: `contact`
+6. **Foto**: substitua `public/avatar.webp`
 
 ## 🎨 Estilos e Tema
 
-O projeto utiliza **Tailwind CSS** para estilização, com uma paleta de cores warm (tons de âmbar). Para customizar:
-
-- **Cores**: Modifique as classes Tailwind nos componentes
-- **Fonte**: Ajuste em `src/App.tsx`
-- **Layout**: Os componentes usam um grid responsivo que se adapta para mobile
+O visual segue a mesma identidade do [README do perfil](https://github.com/GustaReis-bit): fundo escuro em aurora e seções apresentadas como rotas de API. As cores e fontes ficam no bloco `@theme` de `src/App.css`.
 
 ## 🔗 Links Importantes
 

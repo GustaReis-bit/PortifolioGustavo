@@ -1,56 +1,37 @@
-// Importação dos componentes da aplicação
-import Header from './components/Header';
+import Background from './components/Background';
+import Nav from './components/Nav';
+import Hero from './components/Hero';
 import About from './components/About';
-import Skills from './components/Skills';
 import Projects from './components/Projects';
-import Contact from './components/Contact';
-import Education from './components/Education';
 import Experience from './components/Experience';
-import Languages from './components/Languages';
+import Skills from './components/Skills';
+import Education from './components/Education';
+import Activity from './components/Activity';
+import Contact from './components/Contact';
 import Footer from './components/Footer';
 
-// Importação dos dados do portfólio utilizados pelas seções
-import { profile, skills, projects, contact, education, experiences, languages } from './data/portfolioData';
-
-// Componente principal da aplicação
 export default function App() {
   return (
-    <div className="min-h-screen w-full font-sans text-gray-800">
-      {/* Cabeçalho da página */}
-      <Header profile={profile} />
-
-      {/* Conteúdo principal da página */}
-      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-14">
-
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
-          <div className="flex flex-col gap-6">
-            <About profile={profile} />
-            <Skills skills={skills} />
-          </div>
-          <div className="flex flex-col gap-6">
-            <Contact contact={contact} />
-            <Languages languages={languages} />
-          </div>
-        </div>
-
-        {/* Seção de experiências profissionais */}
-        <div className="mt-8 sm:mt-10 lg:mt-14">
-          <Experience experiences={experiences} />
-        </div>
-
-        {/* Seção de formação acadêmica */}
-        <div className="mt-8 sm:mt-10 lg:mt-14">
-          <Education education={education} />
-        </div>
-
-        {/* Seção de projetos */}
-        <div className="mt-8 sm:mt-10 lg:mt-14">
-          <Projects projects={projects} />
-        </div>
+    <div className="min-h-screen w-full overflow-x-clip">
+      <a
+        href="#conteudo"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-teal focus:px-4 focus:py-2 focus:font-semibold focus:text-ink"
+      >
+        Pular para o conteúdo
+      </a>
+      <Background />
+      <Nav />
+      <Hero />
+      <main id="conteudo" className="mx-auto flex max-w-6xl flex-col gap-20 px-5 pb-20 sm:px-8 sm:gap-24">
+        <About />
+        <Projects />
+        <Experience />
+        <Skills />
+        <Education />
+        <Activity />
+        <Contact />
       </main>
-
-      {/* Rodapé da página */}
-      <Footer name={profile.name} />
+      <Footer />
     </div>
   );
 }

@@ -1,51 +1,34 @@
-import Card from './Card';
-import type { Skill } from '../types';
- 
-interface SkillsProps {
-  skills: Skill[];
-}
+import { skillGroups } from '../data/portfolioData';
+import Reveal from './Reveal';
+import Section from './Section';
 
-// Mapeamento de cores para os níveis de habilidade
-const levelColor: Record<string, string> = {
-  beginner: 'bg-orange-200 text-orange-700 border-orange-200',
-  intermediate: 'bg-red-300 text-red-700 border-red-200',
-  advanced: 'bg-red-500 text-white border-red-800',
-};
-
-// Mapeamento de rótulos para os níveis de habilidade
-const levelLabel: Record<string, string> = {
-  beginner: 'Iniciante',
-  intermediate: 'Intermediário',
-  advanced: 'Avançado',
-};
- 
-// ─── Skills ───────────────────────────────────────────────────────────────────
-
-// Componente Skills que exibe as habilidades com seus respectivos níveis
-export default function Skills({ skills }: SkillsProps) {
+export default function Skills() {
   return (
-    <Card title="Habilidades" accent>
-      <ul className="flex flex-wrap gap-3">
-        {skills.map((skill) => (
-          <li key={skill.name} className="flex flex-col items-start gap-1">
-            <span
-              className={`
-                rounded-full border px-4 py-1.5 text-sm font-semibold tracking-wide
-                transition-transform hover:scale-105
-                ${skill.level ? levelColor[skill.level] : 'bg-orange-50 text-orange-800 border-orange-200'}
-              `}
-            >
-              {skill.name}
-            </span>
-            {/* Exibe o nível se disponível */}
-            {skill.level && (
-              <span className="pl-1 text-xs text-black-1400">
-                {levelLabel[skill.level]}
-              </span>
-            )}
-          </li>
-        ))}
-      </ul>
-    </Card>
+    <Section id="stack" path="/stack" label="Tecnologias">
+      <Reveal>
+        <div className="panel divide-y divide-line/60 px-6 sm:px-7">
+          {skillGroups.map((group) => (
+            <div key={group.label} className="grid gap-3 py-5 md:grid-cols-[13rem_1fr] md:items-center">
+              <h3 className="font-mono text-sm font-bold text-teal">{group.label}</h3>
+              <ul className="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <li
+                    key={item.name}
+                    className="flex items-center gap-2 rounded-lg border border-line bg-white/[0.04] px-2.5 py-1.5 text-sm transition-colors hover:border-teal/50"
+                  >
+                    {item.icon ? (
+                      <img src={`/icons/${item.icon}.svg`} alt="" width={20} height={20} loading="lazy" className="h-5 w-5" />
+                    ) : (
+                      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-teal" />
+                    )}
+                    {item.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+    </Section>
   );
 }

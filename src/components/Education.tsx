@@ -1,56 +1,33 @@
-import Card from './Card';
-import type { Education } from '../types';
- 
-interface EducationProps {
-  education: Education[];
-}
- 
-// ─── Education ────────────────────────────────────────────────────────────────
- 
-export default function Education({ education }: EducationProps) {
+import { education } from '../data/portfolioData';
+import Languages from './Languages';
+import Reveal from './Reveal';
+import Section from './Section';
+
+export default function Education() {
   return (
-    <section>
-      <h2
-        className="mb-5 font-display text-2xl font-black text-red-700 sm:mb-6 sm:text-3xl"
-          
-      >
-        Formação
-      </h2>
-
-      <div className="flex flex-col gap-4 sm:gap-5">
-        {education.map((item) => (
-          <Card key={item.institution + item.course} accent>
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="font-display text-base font-bold text-red-700 sm:text-lg">
-                    {item.course}
-                  </h3>
-                  {item.current && (
-                    <span className="rounded-full bg-orange-100 px-2.5 py-0.5 text-xs font-semibold text-orange-700 ring-1 ring-orange-200">
-                      Em andamento
-                    </span>
-                  )}
-                </div>
-
-                <p className="mt-0.5 text-sm font-semibold text-black-1200">
-                  🏛️ {item.institution}
-                </p>
-
-                {item.description && (
-                  <p className="mt-2 text-sm leading-relaxed text-black-1400">
-                    {item.description}
+    <Section id="formacao" path="/formacao" label="Estudos e idiomas">
+      <div className="grid gap-5 lg:grid-cols-[1.7fr_1fr]">
+        <div className="space-y-5">
+          {education.map((item) => (
+            <Reveal key={item.institution + item.course}>
+              <article className="panel panel-hover p-6">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+                  <h3 className="text-lg font-bold sm:text-xl">{item.course}</h3>
+                  <p className="flex shrink-0 items-center gap-2 font-mono text-xs text-muted">
+                    {item.current && <span className="rounded-md bg-teal/15 px-2 py-0.5 font-bold text-mint">em andamento</span>}
+                    {item.period}
                   </p>
-                )}
-              </div>
- 
-              <span className="shrink-0 rounded-lg bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-600 ring-1 ring-red-100 self-start">
-                📅 {item.period}
-              </span>
-            </div>
-          </Card>
-        ))}
+                </div>
+                <p className="mt-1 text-sm font-medium text-mint">{item.institution}</p>
+                {item.description && <p className="mt-3 leading-relaxed text-muted">{item.description}</p>}
+              </article>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal delay={100}>
+          <Languages />
+        </Reveal>
       </div>
-    </section>
+    </Section>
   );
 }

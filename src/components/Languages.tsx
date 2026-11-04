@@ -1,53 +1,34 @@
-// ─── Idiomas ─────────────────────────────────────────────────────────────────
-// Componente Idiomas que exibe competências de idioma com barras de progresso
-import Card from './Card';
+import { languages } from '../data/portfolioData';
 import type { Language } from '../types';
- 
-interface LanguagesProps {
-  languages: Language[];
-}
- 
-const levelWidth: Record<string, string> = {
-  'Básico':        'w-1/5',
+
+const LEVEL_WIDTH: Record<Language['level'], string> = {
+  'Básico': 'w-1/5',
   'Intermediário': 'w-3/5',
-  'Avançado':      'w-4/5',
-  'Fluente':       'w-11/12',
-  'Nativo':        'w-full',
+  'Avançado': 'w-4/5',
+  'Fluente': 'w-11/12',
+  'Nativo': 'w-full',
 };
- 
-const levelColor: Record<string, string> = {
-  'Básico':        'bg-orange-200',
-  'Intermediário': 'bg-orange-400',
-  'Avançado':      'bg-red-400',
-  'Fluente':       'bg-red-600',
-  'Nativo':        'bg-red-700',
-};
- 
-// ─── Languages ────────────────────────────────────────────────────────────────
- 
-export default function Languages({ languages }: LanguagesProps) {
+
+export default function Languages() {
   return (
-    <Card title="Idiomas" accent>
-      <ul className="flex flex-col gap-4">
+    <div className="panel h-full p-6">
+      <h3 className="font-mono text-sm font-bold text-teal">Idiomas</h3>
+      <ul className="mt-5 space-y-5">
         {languages.map((lang) => (
           <li key={lang.name}>
-            <div className="mb-1.5 flex items-center justify-between">
-              <span className="text-sm font-semibold text-gray-700">
-                {lang.flag} {lang.name}
+            <div className="mb-2 flex items-center justify-between gap-3">
+              <span className="font-semibold">
+                <span className="mr-2 font-mono text-xs text-muted">{lang.code}</span>
+                {lang.name}
               </span>
-              <span className="text-xs font-semibold text-orange-600">
-                {lang.level}
-              </span>
+              <span className="font-mono text-xs text-muted">{lang.level}</span>
             </div>
-            {/* Barra de progresso do nível de idioma */}
-            <div className="h-2 w-full rounded-full bg-orange-100">
-              <div
-                className={`h-2 rounded-full transition-all duration-500 ${levelWidth[lang.level]} ${levelColor[lang.level]}`}
-              />
+            <div className="h-2 rounded-full bg-line">
+              <div className={`h-2 rounded-full bg-gradient-to-r from-teal to-azure ${LEVEL_WIDTH[lang.level]}`} />
             </div>
           </li>
         ))}
       </ul>
-    </Card>
+    </div>
   );
 }

@@ -1,42 +1,55 @@
-// ─── Tipos de Domínio ────────────────────────────────────────────────────────────
+// ─── Tipos de domínio ──────────────────────────────────────────────────────────
 
-// Interface para o perfil do usuário
-export interface Profile {
-  name: string;
-  title: string;
-  description: string;
-  area: string;
-  avatar: string;
-  social?: SocialLink[];
-}
-
-// Interface para links sociais
 export interface SocialLink {
   label: string;
   url: string;
-  icon: string;
 }
 
-// Interface para habilidades
-export interface Skill {
+export interface Profile {
   name: string;
-  level?: 'beginner' | 'intermediate' | 'advanced';
+  fullName: string;
+  title: string;
+  location: string;
+  description: string[];
+  area: string;
+  avatar: string;
+  cv: string;
+  typedLines: string[];
+  social: SocialLink[];
 }
 
-// Interface para projetos
+export interface SkillItem {
+  name: string;
+  // Nome do arquivo em public/icons; sem ícone, vira só texto
+  icon?: string;
+}
+
+export interface SkillGroup {
+  label: string;
+  items: SkillItem[];
+}
+
+export interface Endpoint {
+  method: 'GET' | 'POST' | 'PUT' | 'DELETE';
+  path: string;
+}
+
 export interface Project {
   name: string;
+  slug: string;
   description: string;
   technologies: string[];
-  url?: string;
+  repo: string;
+  live?: string;
+  // Rotas reais, exibidas no projeto em destaque
+  endpoints?: Endpoint[];
 }
 
-// Interface para informações de contato
 export interface ContactInfo {
   email: string;
-  phone?: string;
+  phone: string;
+  whatsapp: string;
 }
-
 
 export interface Education {
   institution: string;
@@ -45,26 +58,18 @@ export interface Education {
   description?: string;
   current?: boolean;
 }
- 
+
 export interface Experience {
   company: string;
   role: string;
   period: string;
-  description: string;
+  highlights: string[];
+  clients?: string[];
   current?: boolean;
 }
- 
+
 export interface Language {
   name: string;
+  code: string;
   level: 'Básico' | 'Intermediário' | 'Avançado' | 'Fluente' | 'Nativo';
-  flag: string;
-}
-// ─── Props do Componente Card ────────────────────────────────────────────────
-
-// Interface para as props do componente Card
-export interface CardProps {
-  title: string;
-  children: React.ReactNode;
-  className?: string;
-  accent?: boolean;
 }

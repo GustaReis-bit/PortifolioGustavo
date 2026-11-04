@@ -1,72 +1,55 @@
-import Card from './Card';
-import type { Experience } from '../types';
- 
-interface ExperienceProps {
-  experiences: Experience[];
-}
- 
-// ─── Experience ───────────────────────────────────────────────────────────────
- 
-export default function Experience({ experiences }: ExperienceProps) {
+import { experiences } from '../data/portfolioData';
+import Reveal from './Reveal';
+import Section from './Section';
+
+export default function Experience() {
   return (
-    <section>
-      <h2
-        className="mb-5 font-display text-2xl font-black text-red-700 sm:mb-6 sm:text-3xl"
-      >
-        Experiências
-      </h2>
- 
-      {/* Estrutura da linha do tempo */}
-      <div className="relative flex flex-col gap-4 sm:gap-5">
-        {/* Linha vertical — oculta no mobile, visível em telas sm+ */}
-        <div className="absolute left-5 top-0 hidden h-full w-px bg-gradient-to-b from-red-300 via-orange-300 to-transparent sm:block" />
- 
-        {experiences.map((item, index) => (
-          <div key={item.company + item.role} className="flex gap-4 sm:gap-5">
-            {/* Indicador de evento da linha do tempo — apenas em sm+ */}
-            <div className="relative hidden sm:flex shrink-0 flex-col items-center">
-              <div
-                className={`
-                  z-10 mt-5 flex h-3 w-3 rounded-full ring-2 ring-white
-                  ${item.current ? 'bg-red-600 ring-red-300' : 'bg-orange-400'}
-                `}
-              />
-            </div>
- 
-            {/* Card — ocupa o espaço restante */}
-            <div className="flex-1 min-w-0">
-              <Card accent={index === 0}>
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                  {/* Left: role info */}
+    <Section id="experiencia" path="/experiencia" label="Onde já atuei">
+      <ol className="relative space-y-5 sm:pl-8">
+        <span aria-hidden="true" className="absolute bottom-4 left-[7px] top-4 hidden w-px bg-gradient-to-b from-teal via-azure to-transparent sm:block" />
+        {experiences.map((item) => (
+          <li key={item.company + item.role} className="relative">
+            <span
+              aria-hidden="true"
+              className={`absolute -left-8 top-8 hidden h-[15px] w-[15px] rounded-full border-2 border-ink sm:block ${
+                item.current ? 'pulse-dot bg-teal' : 'bg-line'
+              }`}
+            />
+            <Reveal>
+              <article className="panel panel-hover p-6">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
                   <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-display text-base font-bold text-red-700 sm:text-lg">
-                        {item.role}
-                      </h3>
-                      {item.current && (
-                        <span className="rounded-full bg-orange-100 px-2.5 py-0.5 text-xs font-semibold text-orange-700 ring-1 ring-orange-200">
-                          Atual
-                        </span>
-                      )}
-                    </div>
-                    <p className="mt-0.5 text-sm font-semibold text-black-1200">
-                      🏢 {item.company}
-                    </p>
-                    <p className="mt-2 text-sm leading-relaxed text-black-1400">
-                      {item.description}
-                    </p>
+                    <h3 className="text-lg font-bold sm:text-xl">{item.role}</h3>
+                    <p className="mt-0.5 text-sm font-medium text-mint">{item.company}</p>
                   </div>
- 
-                  {/* Right: period */}
-                  <span className="shrink-0 rounded-lg bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-600 ring-1 ring-red-100 self-start">
-                    📅 {item.period}
-                  </span>
+                  <p className="flex shrink-0 items-center gap-2 font-mono text-xs text-muted">
+                    {item.current && <span className="rounded-md bg-teal/15 px-2 py-0.5 font-bold text-mint">atual</span>}
+                    {item.period}
+                  </p>
                 </div>
-              </Card>
-            </div>
-          </div>
+                <ul className="mt-4 space-y-2 leading-relaxed text-muted">
+                  {item.highlights.map((text) => (
+                    <li key={text} className="flex gap-3">
+                      <span aria-hidden="true" className="select-none font-mono text-teal">›</span>
+                      <span>{text}</span>
+                    </li>
+                  ))}
+                </ul>
+                {item.clients && (
+                  <div className="mt-4 flex flex-wrap items-center gap-2">
+                    <span className="font-mono text-xs text-muted">clientes:</span>
+                    {item.clients.map((client) => (
+                      <span key={client} className="rounded-md border border-line bg-white/5 px-2.5 py-1 font-mono text-xs text-[#c4d2ec]">
+                        {client}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </article>
+            </Reveal>
+          </li>
         ))}
-      </div>
-    </section>
+      </ol>
+    </Section>
   );
 }
