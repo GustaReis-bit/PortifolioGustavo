@@ -153,6 +153,14 @@ export const projects: Project[] = [
     repo: `${GITHUB}/payflow`,
   },
   {
+    name: 'AI Hub',
+    slug: 'ai-hub',
+    description:
+      'Plataforma multiagentes de IA que roda no próprio computador, com modelos locais. Um orquestrador divide o pedido entre especialistas, e alterar arquivos exige aprovação humana.',
+    technologies: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'React', 'TypeScript', 'Docker', 'Ollama'],
+    repo: `${GITHUB}/ai-hub`,
+  },
+  {
     name: 'Tabela de Preços: PDF para planilha',
     slug: 'tabela-de-precos-pdf',
     description:
