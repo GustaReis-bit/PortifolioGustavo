@@ -119,20 +119,62 @@ const GITHUB = 'https://github.com/GustaReis-bit';
 
 export const projects: Project[] = [
   {
-    name: 'Rematrícula API',
-    slug: 'rematricula-api',
+    name: 'Rematrícula',
+    slug: 'rematricula',
     description:
-      'API REST para gerenciamento acadêmico, com alunos, cursos, disciplinas, turmas, pré-requisitos e matrículas. Autenticação JWT e Google OAuth2, PostgreSQL e documentação com Swagger.',
-    technologies: ['NestJS', 'TypeScript', 'PostgreSQL', 'TypeORM', 'JWT', 'Google OAuth2', 'Swagger'],
+      'Sistema de rematrícula acadêmica: o aluno monta a grade e o sistema confere pré-requisitos, vagas, choques de horário e carga horária, com lista de espera. A secretaria cuida de períodos, turmas e alunos por um painel.',
+    technologies: ['NestJS', 'TypeScript', 'PostgreSQL', 'TypeORM', 'JWT', 'Swagger', 'React', 'TanStack Query'],
     repo: `${GITHUB}/Rematricula-API`,
+    live: 'https://rematricula-api-p2q9.vercel.app',
     endpoints: [
       { method: 'POST', path: '/auth/login' },
-      { method: 'GET', path: '/auth/profile' },
-      { method: 'POST', path: '/matricula/enroll' },
-      { method: 'GET', path: '/matricula/me' },
-      { method: 'PUT', path: '/curso/:id' },
-      { method: 'DELETE', path: '/prerequisito/:id' },
+      { method: 'GET', path: '/periodos/atual' },
+      { method: 'POST', path: '/matriculas' },
+      { method: 'GET', path: '/matriculas/me' },
+      { method: 'POST', path: '/lista-espera' },
+      { method: 'DELETE', path: '/prerequisitos/:id' },
     ],
+  },
+  {
+    name: 'Catálogo de Produtos',
+    slug: 'catalogo',
+    description:
+      'Loja virtual com vitrine animada: a porta sobe, as luzes acendem e os produtos aparecem nas prateleiras. Tem busca, filtros, avaliações, carrinho com pedido pelo WhatsApp e área de gestão, com API própria.',
+    technologies: ['React', 'TypeScript', 'Java', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'Flyway', 'Testcontainers'],
+    repo: `${GITHUB}/catalogo-de-produtos`,
+    live: 'https://catalogo-de-produtos-zeta.vercel.app',
+  },
+  {
+    name: 'PayFlow',
+    slug: 'payflow',
+    description:
+      'Gestão de clientes, cobranças e pagamentos PIX, com webhooks assinados, fila e worker separado. É uma demonstração com dados fictícios e um Mercado Pago simulado.',
+    technologies: ['NestJS', 'React', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Docker'],
+    repo: `${GITHUB}/payflow`,
+  },
+  {
+    name: 'Tabela de Preços: PDF para planilha',
+    slug: 'tabela-de-precos-pdf',
+    description:
+      'Fluxo n8n que lê a tabela de preços de um fornecedor em PDF com IA, confere cada valor com regras e gera uma planilha com as linhas suspeitas marcadas para revisão.',
+    technologies: ['n8n', 'Gemini', 'JavaScript', 'Excel'],
+    repo: `${GITHUB}/tabela-de-precos-pdf`,
+  },
+  {
+    name: 'ADEC',
+    slug: 'adec',
+    description:
+      'Painel de CI/CD em tempo real para o pipeline do próprio repositório. Projeto em grupo da disciplina de DevOps; fiz o front-end e o mapa de branches em estilo metrô.',
+    technologies: ['FastAPI', 'React', 'TypeScript', 'Docker', 'GitHub Actions'],
+    repo: `${GITHUB}/adec`,
+  },
+  {
+    name: 'Joui',
+    slug: 'joui',
+    description:
+      'Painel local de segundo cérebro movido pelo Claude Code: mapa de notas, objetivos, histórico de conversas, e-mails importantes e chat numa página só.',
+    technologies: ['Node.js', 'JavaScript', 'Claude Code', 'systemd'],
+    repo: `${GITHUB}/joui`,
   },
   {
     name: 'Portal de Alunos',
@@ -141,15 +183,6 @@ export const projects: Project[] = [
       'API RESTful para gerenciamento acadêmico, com arquitetura modular, autenticação e recursos voltados a alunos e processos de rematrícula.',
     technologies: ['NestJS', 'Supabase', 'TypeORM', 'JWT', 'OAuth2', 'Swagger'],
     repo: `${GITHUB}/Portal-do-Aluno`,
-  },
-  {
-    name: 'Catálogo de Produtos',
-    slug: 'catalogo',
-    description:
-      'Aplicação web para visualizar e gerenciar produtos, com cadastro, edição, exclusão, detalhes, controle de estoque e categorias.',
-    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'MockAPI'],
-    repo: `${GITHUB}/catalogo-de-produtos`,
-    live: 'https://catalogo-de-produtos-zeta.vercel.app',
   },
   {
     name: 'Portfólio',
