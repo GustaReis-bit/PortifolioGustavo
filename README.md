@@ -108,7 +108,7 @@ Todos os dados do portfólio estão centralizados em [src/data/portfolioData.ts]
 
 1. **Perfil**: `profile` tem nome, título, descrição, frases digitadas e links
 2. **Tecnologias**: `skillGroups` organiza tudo por categoria
-3. **Projetos**: o primeiro item de `projects` aparece em destaque
+3. **Projetos**: quem tem `image` aparece em destaque (captura de 1200x750 em `public/projetos`); os outros ficam em "Ver mais"
 4. **Experiência e formação**: `experiences`, `education` e `languages`
 5. **Contato**: `contact`
 6. **Foto**: substitua `public/avatar.webp`

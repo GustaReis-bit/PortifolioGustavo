@@ -2,6 +2,7 @@ import { projects } from '../data/portfolioData';
 import type { Endpoint, Project } from '../types';
 import Reveal from './Reveal';
 import Section from './Section';
+import { tilt, untilt } from './useMotion';
 
 const METHOD_COLOR: Record<Endpoint['method'], string> = {
   GET: 'text-teal',
@@ -46,40 +47,65 @@ function ProjectBody({ project }: { project: Project }) {
   );
 }
 
+function FeaturedProject({ project, flip }: { project: Project; flip: boolean }) {
+  return (
+    <article className="panel grid items-center gap-6 p-5 sm:p-7 lg:grid-cols-2 lg:gap-9">
+      <a
+        href={project.live ?? project.repo}
+        target="_blank"
+        rel="noreferrer"
+        onPointerMove={tilt}
+        onPointerLeave={untilt}
+        className={`shot tilt ${flip ? 'lg:order-2' : ''}`}
+      >
+        <img src={project.image?.src} alt={project.image?.alt} width={1200} height={750} loading="lazy" />
+      </a>
+      <div>
+        <ProjectBody project={project} />
+        {project.endpoints && (
+          <ul aria-label="Algumas rotas da API" className="mt-5 grid gap-x-6 gap-y-1.5 border-t border-line pt-4 font-mono text-xs sm:grid-cols-2">
+            {project.endpoints.map((e) => (
+              <li key={e.method + e.path} className="flex gap-2">
+                <b className={`w-12 shrink-0 ${METHOD_COLOR[e.method]}`}>{e.method}</b>
+                <span className="min-w-0 break-all">{e.path}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </article>
+  );
+}
+
 export default function Projects() {
-  const [featured, ...others] = projects;
+  const featured = projects.filter((p) => p.image);
+  const others = projects.filter((p) => !p.image);
 
   return (
     <Section id="projetos" path="/projetos" label="O que já construí">
-      <div className="grid gap-5 md:grid-cols-2">
-        <Reveal className="md:col-span-2">
-          <article className="panel panel-hover grid gap-6 p-6 sm:p-7 lg:grid-cols-[1.3fr_1fr]">
-            <div>
-              <ProjectBody project={featured} />
-            </div>
-            {featured.endpoints && (
-              <div className="rounded-xl border border-line bg-ink/70 p-4">
-                <p className="mb-3 font-mono text-xs text-muted">Algumas rotas da API</p>
-                <ul className="space-y-2 font-mono text-[13px]">
-                  {featured.endpoints.map((e) => (
-                    <li key={e.method + e.path} className="flex gap-3">
-                      <b className={`w-14 shrink-0 ${METHOD_COLOR[e.method]}`}>{e.method}</b>
-                      <span className="min-w-0 break-all">{e.path}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </article>
-        </Reveal>
-        {others.map((project, i) => (
-          <Reveal key={project.slug} delay={(i % 2) * 80}>
-            <article className="panel panel-hover flex h-full flex-col p-6">
-              <ProjectBody project={project} />
-            </article>
+      <div className="space-y-5">
+        {featured.map((project, i) => (
+          <Reveal key={project.slug}>
+            <FeaturedProject project={project} flip={i % 2 === 1} />
           </Reveal>
         ))}
       </div>
+
+      <details className="more mt-5">
+        <summary>
+          <span className="more-closed">Ver mais {others.length} projetos</span>
+          <span className="more-open">Mostrar menos</span>
+        </summary>
+        <div className="mt-5 grid gap-5 md:grid-cols-2">
+          {others.map((project, i) => (
+            <Reveal key={project.slug} delay={(i % 2) * 80}>
+              <article onPointerMove={tilt} onPointerLeave={untilt} className="panel panel-hover tilt flex h-full flex-col p-6">
+                <ProjectBody project={project} />
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </details>
     </Section>
   );
 }
