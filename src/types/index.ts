@@ -41,6 +41,8 @@ export interface Project {
   technologies: string[];
   repo: string;
   live?: string;
+  // Captura de tela em public/projetos (1200x750); quem tem imagem aparece em destaque
+  image?: { src: string; alt: string };
   // Rotas reais, exibidas no projeto em destaque
   endpoints?: Endpoint[];
 }

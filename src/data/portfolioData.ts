@@ -121,6 +121,10 @@ export const projects: Project[] = [
   {
     name: 'Rematrícula',
     slug: 'rematricula',
+    image: {
+      src: '/projetos/rematricula.webp',
+      alt: 'Tela de rematrícula com a lista de turmas, as vagas e a grade semanal do aluno',
+    },
     description:
       'Sistema de rematrícula acadêmica: o aluno monta a grade e o sistema confere pré-requisitos, vagas, choques de horário e carga horária, com lista de espera. A secretaria cuida de períodos, turmas e alunos por um painel.',
     technologies: ['NestJS', 'TypeScript', 'PostgreSQL', 'TypeORM', 'JWT', 'Swagger', 'React', 'TanStack Query'],
@@ -138,6 +142,10 @@ export const projects: Project[] = [
   {
     name: 'Catálogo de Produtos',
     slug: 'catalogo',
+    image: {
+      src: '/projetos/catalogo.webp',
+      alt: 'Vitrine da loja com toldo listrado e produtos iluminados nas prateleiras',
+    },
     description:
       'Loja virtual com vitrine animada: a porta sobe, as luzes acendem e os produtos aparecem nas prateleiras. Tem busca, filtros, avaliações, carrinho com pedido pelo WhatsApp e área de gestão, com API própria.',
     technologies: ['React', 'TypeScript', 'Java', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'Flyway', 'Testcontainers'],
@@ -147,6 +155,10 @@ export const projects: Project[] = [
   {
     name: 'PayFlow',
     slug: 'payflow',
+    image: {
+      src: '/projetos/payflow.webp',
+      alt: 'Painel do PayFlow com valores recebidos, gráfico por dia e clientes que mais pagaram',
+    },
     description:
       'Gestão de clientes, cobranças e pagamentos PIX, com webhooks assinados, fila e worker separado. É uma demonstração com dados fictícios e um Mercado Pago simulado.',
     technologies: ['NestJS', 'React', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Docker'],
@@ -155,6 +167,10 @@ export const projects: Project[] = [
   {
     name: 'AI Hub',
     slug: 'ai-hub',
+    image: {
+      src: '/projetos/ai-hub.webp',
+      alt: 'Painel do AI Hub com o orquestrador ligado a cinco agentes e duas tarefas em execução',
+    },
     description:
       'Plataforma multiagentes de IA que roda no próprio computador, com modelos locais. Um orquestrador divide o pedido entre especialistas, e alterar arquivos exige aprovação humana.',
     technologies: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'React', 'TypeScript', 'Docker', 'Ollama'],

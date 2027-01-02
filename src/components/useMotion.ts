@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent } from 'react';
 
 const QUERY = '(prefers-reduced-motion: reduce)';
 
@@ -60,4 +60,22 @@ export function useInView<T extends Element>() {
   }, []);
 
   return { ref, visible };
+}
+
+// Inclina o elemento .tilt na direção do cursor
+export function tilt(e: PointerEvent<HTMLElement>) {
+  if (e.pointerType === 'touch') return;
+  const { style } = e.currentTarget;
+  const box = e.currentTarget.getBoundingClientRect();
+  const x = (e.clientX - box.left) / box.width;
+  const y = (e.clientY - box.top) / box.height;
+  style.setProperty('--mx', `${x * 100}%`);
+  style.setProperty('--my', `${y * 100}%`);
+  style.setProperty('--ry', `${(x - 0.5) * 7}deg`);
+  style.setProperty('--rx', `${(0.5 - y) * 7}deg`);
+}
+
+export function untilt(e: PointerEvent<HTMLElement>) {
+  e.currentTarget.style.setProperty('--rx', '0deg');
+  e.currentTarget.style.setProperty('--ry', '0deg');
 }

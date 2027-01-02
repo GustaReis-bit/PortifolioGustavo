@@ -1,10 +1,22 @@
 import { skillGroups } from '../data/portfolioData';
+import RequestDiagram from './RequestDiagram';
 import Reveal from './Reveal';
 import Section from './Section';
 
 export default function Skills() {
   return (
     <Section id="stack" path="/stack" label="Tecnologias">
+      <Reveal className="mb-5">
+        <div className="panel flex flex-col items-center justify-around gap-6 p-6 sm:p-7 md:flex-row">
+          <div className="max-w-sm">
+            <h3 className="text-2xl font-bold tracking-tight">Como as peças se conectam</h3>
+            <p className="mt-2 leading-relaxed text-muted">
+              Acompanhe uma requisição: ela sai do cliente, passa pela API, valida o acesso, consulta o banco e dispara a automação.
+            </p>
+          </div>
+          <RequestDiagram />
+        </div>
+      </Reveal>
       <Reveal>
         <div className="panel divide-y divide-line/60 px-6 sm:px-7">
           {skillGroups.map((group) => (

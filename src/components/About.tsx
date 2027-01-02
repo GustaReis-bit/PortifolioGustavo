@@ -102,17 +102,8 @@ export default function About() {
     <Section id="whoami" path="/whoami" label="Sobre mim">
       <div className="grid gap-5 lg:grid-cols-2">
         <Reveal>
-          <div className="panel flex h-full flex-col gap-6 p-6 sm:flex-row sm:p-7 lg:flex-col xl:flex-row">
-            <div className="shrink-0 self-start rounded-2xl bg-gradient-to-br from-teal via-azure to-iris p-0.5">
-              <img
-                src={profile.avatar}
-                alt={`Foto de ${profile.name}`}
-                width={176}
-                height={176}
-                className="h-44 w-44 max-w-none rounded-[14px] object-cover"
-              />
-            </div>
-            <div className="min-w-0 space-y-4">
+          <div className="panel h-full p-6 sm:p-7">
+            <div className="space-y-4">
               <p className="font-mono text-sm text-muted">
                 <span className="text-teal">$</span> cat sobre.txt
               </p>
